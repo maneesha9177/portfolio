@@ -46,7 +46,6 @@
 
   function applyTheme(theme, announce = false) {
     htmlEl.setAttribute('data-theme', theme);
-    localStorage.setItem('mn-portfolio-theme', theme);
 
     if (theme === 'light') {
       if (themeIcon) themeIcon.textContent = '☾';
@@ -59,8 +58,7 @@
     }
   }
 
-  const savedTheme = localStorage.getItem('mn-portfolio-theme');
-  applyTheme(savedTheme === 'light' ? 'light' : 'dark', false);
+  applyTheme('dark', false);
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
