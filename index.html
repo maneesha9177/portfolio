@@ -20,6 +20,12 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle Twinkling Starfield -->
+  <div class="starfield" aria-hidden="true"></div>
+
   <!-- Canvas for Wand Sparks & Blue Patronus Click Bursts -->
   <canvas id="magic-canvas" aria-hidden="true"></canvas>
 
@@ -62,10 +68,13 @@
     <nav class="navbar container" aria-label="Primary Navigation">
       <a href="#hero" class="brand" data-magnetic>
         <span class="brand-crest" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="30" height="30">
-            <polygon points="20,4 36,34 4,34" fill="none" stroke="currentColor" stroke-width="2" />
-            <circle cx="20" cy="24" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-            <line x1="20" y1="4" x2="20" y2="34" stroke="currentColor" stroke-width="1.8" />
+          <svg viewBox="0 0 40 40" width="28" height="28">
+            <path
+              d="M20 3 L23.8 16.2 L37 20 L23.8 23.8 L20 37 L16.2 23.8 L3 20 L16.2 16.2 Z"
+              fill="currentColor"
+            />
+            <circle cx="32" cy="8" r="1.8" fill="currentColor" opacity="0.85" />
+            <circle cx="8" cy="31" r="1.4" fill="currentColor" opacity="0.7" />
           </svg>
         </span>
         <span class="brand-text">Maneesha Nambada</span>
@@ -119,19 +128,13 @@
   <main>
     <!-- ==================== HERO SECTION ==================== -->
     <section id="hero" class="hero-section">
-      <!-- Floating Blue Hogwarts Lights -->
-      <div class="floating-lights" aria-hidden="true">
-        <div class="magic-orb o1"></div>
-        <div class="magic-orb o2"></div>
-        <div class="magic-orb o3"></div>
-        <div class="magic-orb o4"></div>
-        <div class="magic-orb o5"></div>
-        <div class="magic-orb o6"></div>
-      </div>
+      <!-- Simple Small Twinkling Stars Canvas -->
+      <canvas id="hero-stars" aria-hidden="true"></canvas>
 
       <div class="container hero-layout">
         <div class="hero-content">
           <p class="hero-kicker reveal">
+            <span class="kicker-dot" aria-hidden="true"></span>
             B.Tech · Artificial Intelligence &amp; Data Science
           </p>
 
@@ -140,20 +143,20 @@
           </h1>
 
           <p class="hero-role reveal">
-            <span class="highlight-stat">CGPA: 9.40 / 10</span> &nbsp;|&nbsp;
-            3rd Year &nbsp;|&nbsp;
-            Graduation: 2028 &nbsp;|&nbsp;
-            Visakhapatnam, India
+            <span class="typed-prefix">Focusing on</span>
+            <span id="typed-role" class="typed-role">AI &amp; Data Science</span>
+            <span class="typed-caret" aria-hidden="true">|</span>
           </p>
 
           <p class="hero-tagline reveal">
-            B.Tech student with hands-on experience in web application development and
-            Python-based data analysis — building intelligent, practical, and user-focused software.
+            B.Tech student with a <strong class="highlight-stat">9.40 / 10 CGPA</strong> at Vignan’s Institute of
+            Information Technology — building full-stack web applications, computer vision solutions,
+            and Python-driven data analysis.
           </p>
 
           <div class="hero-actions reveal">
             <a href="#projects" class="action-btn action-btn-primary" data-magnetic>
-              <span>View Projects</span>
+              <span>Explore Live Projects</span>
               <span aria-hidden="true">→</span>
             </a>
             <a href="#contact" class="action-btn action-btn-outline" data-magnetic>
@@ -169,9 +172,29 @@
               <span>GitHub ↗</span>
             </a>
           </div>
+
+          <div class="hero-stats reveal">
+            <div class="stat-chip">
+              <span class="stat-num">9.40</span>
+              <span class="stat-desc">CGPA / 10</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num">2</span>
+              <span class="stat-desc">Internships</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num">4</span>
+              <span class="stat-desc">Live Projects</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num">5</span>
+              <span class="stat-desc">Certifications</span>
+            </div>
+          </div>
         </div>
 
         <div class="hero-photo-wrap reveal">
+          <div class="photo-aura" aria-hidden="true"></div>
           <div class="photo-frame">
             <div class="card-corner tl"></div>
             <div class="card-corner tr"></div>
@@ -182,6 +205,13 @@
               alt="Portrait of Maneesha Nambada"
               class="profile-photo"
             />
+            <div class="photo-badge badge-top" aria-hidden="true">
+              <span class="badge-dot"></span>
+              <span>Class of 2028</span>
+            </div>
+            <div class="photo-badge badge-bottom" aria-hidden="true">
+              <span>Visakhapatnam, IN</span>
+            </div>
           </div>
         </div>
       </div>
@@ -203,7 +233,22 @@
             <div class="card-corner bl"></div>
             <div class="card-corner br"></div>
 
-            <h3 class="card-heading">Professional Summary</h3>
+            <div class="summary-header-row">
+              <div>
+                <h3 class="card-heading">Professional Summary</h3>
+                <p class="summary-sub">Artificial Intelligence &amp; Data Science Undergraduate</p>
+              </div>
+              <div class="cgpa-ring" aria-label="CGPA 9.40 out of 10">
+                <svg viewBox="0 0 80 80" width="68" height="68">
+                  <circle class="ring-track" cx="40" cy="40" r="33" />
+                  <circle class="ring-fill" cx="40" cy="40" r="33" />
+                </svg>
+                <div class="ring-label">
+                  <strong>9.40</strong>
+                  <span>CGPA</span>
+                </div>
+              </div>
+            </div>
             <p class="lead-prose">
               B.Tech student in <strong>Artificial Intelligence and Data Science</strong> with a
               <strong>9.40 CGPA</strong> and hands-on experience in web application development
@@ -346,7 +391,7 @@
           <h2 class="section-title">Selected Projects</h2>
           <div class="ornate-divider" aria-hidden="true"><span>✦</span></div>
           <p class="section-subtitle">
-            Click any project card to open its live GitHub Pages output screen or repository.
+            Click any project card to launch its live application or inspect the source code.
           </p>
         </div>
 
@@ -378,7 +423,7 @@
             <div class="card-corner br"></div>
 
             <div class="project-header">
-              <span class="project-status status-complete">Completed · Live IO</span>
+              <span class="project-status status-complete"><span class="live-dot" aria-hidden="true"></span>Completed · Live IO</span>
               <div class="project-links">
                 <a
                   href="https://maneesha9177.github.io/zonesphere/"
@@ -397,6 +442,16 @@
                   Code
                 </a>
               </div>
+            </div>
+            <div class="project-art art-zonesphere" aria-hidden="true">
+              <svg viewBox="0 0 320 90" fill="none">
+                <circle cx="160" cy="45" r="34" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.45" />
+                <circle cx="160" cy="45" r="20" stroke="currentColor" stroke-width="1.2" opacity="0.65" />
+                <circle cx="160" cy="45" r="5" fill="currentColor" />
+                <path d="M24 68 Q90 22 160 45 T296 26" stroke="currentColor" stroke-width="1.4" opacity="0.55" />
+                <circle cx="88" cy="40" r="3.5" fill="currentColor" opacity="0.8" />
+                <circle cx="236" cy="34" r="3.5" fill="currentColor" opacity="0.8" />
+              </svg>
             </div>
             <h3 class="card-heading">ZONE Sphere – Location-Based Local Discovery Platform</h3>
             <p class="card-prose">
@@ -425,7 +480,7 @@
             <div class="card-corner br"></div>
 
             <div class="project-header">
-              <span class="project-status status-complete">Completed · Live IO</span>
+              <span class="project-status status-complete"><span class="live-dot" aria-hidden="true"></span>Completed · Live IO</span>
               <div class="project-links">
                 <a
                   href="https://maneesha9177.github.io/ambulanceSystem/"
@@ -444,6 +499,14 @@
                   Code
                 </a>
               </div>
+            </div>
+            <div class="project-art art-ambulance" aria-hidden="true">
+              <svg viewBox="0 0 320 90" fill="none">
+                <path d="M16 48 H78 L92 22 L108 70 L124 34 L138 56 L152 48 H210 L224 24 L238 66 L252 48 H304" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="160" cy="48" r="28" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity="0.4" />
+                <circle cx="224" cy="24" r="3.5" fill="currentColor" />
+                <circle cx="92" cy="22" r="3.5" fill="currentColor" />
+              </svg>
             </div>
             <h3 class="card-heading">Smart Ambulance System using Digital Twin</h3>
             <p class="card-prose">
@@ -472,7 +535,7 @@
             <div class="card-corner br"></div>
 
             <div class="project-header">
-              <span class="project-status status-complete">Completed · Live IO</span>
+              <span class="project-status status-complete"><span class="live-dot" aria-hidden="true"></span>Completed · Live IO</span>
               <div class="project-links">
                 <a
                   href="https://maneesha-org.github.io/smart-child-care-system/"
@@ -491,6 +554,16 @@
                   Code
                 </a>
               </div>
+            </div>
+            <div class="project-art art-childcare" aria-hidden="true">
+              <svg viewBox="0 0 320 90" fill="none">
+                <path d="M84 22 A24 24 0 1 0 112 58 A18 18 0 1 1 84 22 Z" fill="currentColor" opacity="0.65" />
+                <path d="M136 52 Q162 28 188 52 T240 52 T292 44" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8" />
+                <path d="M136 62 Q162 42 188 62 T240 62 T292 56" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
+                <circle cx="152" cy="22" r="2.2" fill="currentColor" />
+                <circle cx="208" cy="18" r="1.8" fill="currentColor" />
+                <circle cx="264" cy="24" r="2.4" fill="currentColor" />
+              </svg>
             </div>
             <h3 class="card-heading">Smart Child Care System</h3>
             <p class="card-prose">
@@ -522,7 +595,7 @@
             <div class="card-corner br"></div>
 
             <div class="project-header">
-              <span class="project-status status-complete">Completed · Live</span>
+              <span class="project-status status-complete"><span class="live-dot" aria-hidden="true"></span>Completed · Live</span>
               <div class="project-links">
                 <a
                   href="https://academic-connect-re66.onrender.com"
@@ -541,6 +614,17 @@
                   Code
                 </a>
               </div>
+            </div>
+            <div class="project-art art-academic" aria-hidden="true">
+              <svg viewBox="0 0 320 90" fill="none">
+                <rect x="44" y="18" width="232" height="54" rx="8" stroke="currentColor" stroke-width="1.3" opacity="0.55" />
+                <line x1="44" y1="36" x2="276" y2="36" stroke="currentColor" stroke-width="1" opacity="0.4" />
+                <line x1="116" y1="18" x2="116" y2="72" stroke="currentColor" stroke-width="1" opacity="0.35" />
+                <line x1="196" y1="18" x2="196" y2="72" stroke="currentColor" stroke-width="1" opacity="0.35" />
+                <rect x="56" y="44" width="48" height="10" rx="3" fill="currentColor" opacity="0.7" />
+                <rect x="128" y="44" width="56" height="10" rx="3" fill="currentColor" opacity="0.5" />
+                <rect x="208" y="44" width="54" height="10" rx="3" fill="currentColor" opacity="0.85" />
+              </svg>
             </div>
             <h3 class="card-heading">Academic Connect – Smart Timetable &amp; Notification System</h3>
             <p class="card-prose">
@@ -570,7 +654,10 @@
 
         <div class="skills-grid">
           <div class="arcane-card skill-cabinet reveal">
-            <h3 class="card-heading">Programming</h3>
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">⚡</span>
+              <h3 class="card-heading">Programming</h3>
+            </div>
             <div class="skill-list">
               <span class="skill-chip">Python</span>
               <span class="skill-chip">Java</span>
@@ -581,7 +668,10 @@
           </div>
 
           <div class="arcane-card skill-cabinet reveal">
-            <h3 class="card-heading">Web</h3>
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">🌐</span>
+              <h3 class="card-heading">Web</h3>
+            </div>
             <div class="skill-list">
               <span class="skill-chip">HTML</span>
               <span class="skill-chip">CSS</span>
@@ -590,7 +680,10 @@
           </div>
 
           <div class="arcane-card skill-cabinet reveal">
-            <h3 class="card-heading">Database</h3>
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">🗄</span>
+              <h3 class="card-heading">Database</h3>
+            </div>
             <div class="skill-list">
               <span class="skill-chip">MySQL</span>
               <span class="skill-chip">Flask-SQLAlchemy</span>
@@ -598,7 +691,10 @@
           </div>
 
           <div class="arcane-card skill-cabinet reveal">
-            <h3 class="card-heading">AI &amp; Data</h3>
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">🧠</span>
+              <h3 class="card-heading">AI &amp; Data</h3>
+            </div>
             <div class="skill-list">
               <span class="skill-chip">Data Analysis</span>
               <span class="skill-chip">EDA</span>
@@ -609,7 +705,10 @@
           </div>
 
           <div class="arcane-card skill-cabinet reveal">
-            <h3 class="card-heading">Libraries &amp; Tools</h3>
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">🛠</span>
+              <h3 class="card-heading">Libraries &amp; Tools</h3>
+            </div>
             <div class="skill-list">
               <span class="skill-chip">OpenCV</span>
               <span class="skill-chip">MediaPipe</span>
@@ -620,7 +719,10 @@
           </div>
 
           <div class="arcane-card skill-cabinet reveal">
-            <h3 class="card-heading">Core Concepts</h3>
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">⚙</span>
+              <h3 class="card-heading">Core Concepts</h3>
+            </div>
             <div class="skill-list">
               <span class="skill-chip">OOP</span>
               <span class="skill-chip">Data Structures</span>
@@ -640,7 +742,7 @@
         </div>
 
         <div class="education-grid">
-          <article class="arcane-card edu-card reveal">
+          <article class="arcane-card edu-card edu-featured reveal">
             <div class="card-corner tl"></div>
             <div class="card-corner tr"></div>
             <div class="card-corner bl"></div>
@@ -818,7 +920,15 @@
             </div>
           </div>
 
-          <form id="contact-form" class="arcane-card contact-form reveal">
+          <form
+            id="contact-form"
+            class="arcane-card contact-form reveal"
+            action="https://formsubmit.co/mane123esha@gmail.com"
+            method="POST"
+          >
+            <input type="hidden" name="_subject" value="New Message from Portfolio" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
             <div class="card-corner tl"></div>
             <div class="card-corner tr"></div>
             <div class="card-corner bl"></div>
@@ -831,6 +941,7 @@
                 id="sender-name"
                 name="name"
                 type="text"
+                autocomplete="name"
                 placeholder="Enter your name"
                 required
               />
@@ -842,6 +953,8 @@
                 id="sender-email"
                 name="email"
                 type="email"
+                autocomplete="email"
+                inputmode="email"
                 placeholder="you@example.com"
                 required
               />
@@ -853,15 +966,22 @@
                 id="sender-message"
                 name="message"
                 rows="4"
+                autocapitalize="sentences"
                 placeholder="Write your message here..."
                 required
               ></textarea>
             </div>
 
-            <button type="submit" class="action-btn action-btn-primary form-submit" data-magnetic>
+            <button
+              type="submit"
+              id="form-submit-btn"
+              class="action-btn action-btn-primary form-submit"
+              data-magnetic
+            >
               <span>Send Message</span>
               <span aria-hidden="true">→</span>
             </button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
