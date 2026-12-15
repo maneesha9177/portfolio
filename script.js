@@ -199,7 +199,7 @@
     targetCtx.globalAlpha = alpha;
     targetCtx.fillStyle = color;
     targetCtx.shadowBlur = outerR * 1.6;
-    targetCtx.shadowColor = '#7dd3fc';
+    targetCtx.shadowColor = htmlEl.getAttribute('data-theme') === 'light' ? '#ec4899' : '#7dd3fc';
     targetCtx.beginPath();
     targetCtx.moveTo(0, -outerR);
     targetCtx.quadraticCurveTo(innerR, -innerR, outerR, 0);
@@ -214,7 +214,7 @@
   function spawnSpark(x, y, speedMultiplier = 1) {
     const isLight = htmlEl.getAttribute('data-theme') === 'light';
     const colors = isLight
-      ? ['#1d4ed8', '#2563eb', '#3b82f6', '#0ea5e9']
+      ? ['#9d174d', '#be185d', '#db2777', '#ec4899']
       : ['#ffffff', '#e0f2fe', '#bae6fd', '#38bdf8'];
 
     const angle = Math.random() * Math.PI * 2;
@@ -351,7 +351,7 @@
         if (m.x > window.innerWidth + 12) m.x = -12;
 
         const twinkle = (0.25 + 0.35 * Math.sin(m.phase)) * (isLightMode ? 0.5 : 0.85);
-        const starColor = isLightMode ? '#2563eb' : '#e0f2fe';
+        const starColor = isLightMode ? '#be185d' : '#e0f2fe';
         drawShiningStar(ctx, m.x, m.y, m.size, m.phase * 0.15, Math.max(0.06, twinkle), starColor);
       });
 
@@ -368,7 +368,9 @@
         ctx.save();
         ctx.beginPath();
         ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(186, 230, 253, ${r.alpha * 0.7})`;
+        ctx.strokeStyle = isLightMode
+          ? `rgba(244, 114, 182, ${r.alpha * 0.7})`
+          : `rgba(186, 230, 253, ${r.alpha * 0.7})`;
         ctx.lineWidth = 1.4;
         ctx.stroke();
         ctx.restore();
@@ -645,7 +647,7 @@
         const sx = st.x - offsetX * st.depth;
         const sy = st.y - offsetY * st.depth;
         const glowAlpha = (0.35 + 0.6 * (0.5 + 0.5 * Math.sin(st.phase))) * (isLight ? 0.55 : 1);
-        const color = isLight ? '#2563eb' : (st.isFourPoint ? '#f0f9ff' : '#bae6fd');
+        const color = isLight ? '#be185d' : (st.isFourPoint ? '#f0f9ff' : '#bae6fd');
 
         if (st.isFourPoint) {
           const pulseSize = st.size * (0.82 + 0.28 * Math.sin(st.phase));
@@ -655,7 +657,7 @@
           sCtx.globalAlpha = glowAlpha;
           sCtx.fillStyle = color;
           sCtx.shadowBlur = 8;
-          sCtx.shadowColor = '#7dd3fc';
+          sCtx.shadowColor = isLight ? '#ec4899' : '#7dd3fc';
           sCtx.beginPath();
           sCtx.arc(sx, sy, st.size, 0, Math.PI * 2);
           sCtx.fill();

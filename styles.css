@@ -40,31 +40,31 @@
   --card-sheen: rgba(125, 211, 252, 0.14);
 }
 
-/* ---------- LIGHT THEME (Hogwarts Winter Parchment-Ice & Sapphire) ---------- */
+/* ---------- LIGHT THEME (Princess Blush & Rose) ---------- */
 [data-theme="light"] {
-  --bg-primary: #edf4fc;
-  --bg-secondary: #e1ecfa;
+  --bg-primary: #fff5f9;
+  --bg-secondary: #ffe8f1;
   --bg-card: rgba(255, 255, 255, 0.88);
   --bg-card-hover: rgba(255, 255, 255, 0.98);
-  --bg-header: rgba(237, 244, 252, 0.88);
-  --bg-pill: rgba(29, 78, 216, 0.08);
-  --bg-input: rgba(248, 251, 255, 0.95);
+  --bg-header: rgba(255, 245, 249, 0.9);
+  --bg-pill: rgba(190, 24, 93, 0.08);
+  --bg-input: rgba(255, 250, 252, 0.96);
 
-  --text-primary: #0d1b36;
-  --text-secondary: #30476e;
-  --text-muted: #58729b;
+  --text-primary: #3b142c;
+  --text-secondary: #69445b;
+  --text-muted: #8a6177;
 
-  --hp-blue: #1d4ed8;
-  --hp-blue-bright: #1e40af;
-  --hp-cyan: #0284c7;
-  --hp-blue-deep: #172554;
-  --hp-silver: #1e3a8a;
+  --hp-blue: #be185d;
+  --hp-blue-bright: #9d174d;
+  --hp-cyan: #db2777;
+  --hp-blue-deep: #831843;
+  --hp-silver: #831843;
 
-  --border-ornate: rgba(37, 99, 235, 0.22);
-  --border-hover: rgba(29, 78, 216, 0.65);
-  --shadow-card: 0 16px 36px rgba(15, 35, 75, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --spotlight-color: rgba(37, 99, 235, 0.1);
-  --card-sheen: rgba(37, 99, 235, 0.08);
+  --border-ornate: rgba(190, 24, 93, 0.2);
+  --border-hover: rgba(190, 24, 93, 0.58);
+  --shadow-card: 0 16px 36px rgba(131, 24, 67, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --spotlight-color: rgba(244, 114, 182, 0.14);
+  --card-sheen: rgba(244, 114, 182, 0.08);
 }
 
 /* ---------- RESET & BASE ---------- */
@@ -1525,6 +1525,138 @@ body.wand-active #wand-cursor {
 .reveal.in-view {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ---------- PRINCESS BLUSH LIGHT THEME ACCENTS ---------- */
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 10%, rgba(249, 168, 212, 0.24), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(244, 114, 182, 0.16), transparent 50%),
+    radial-gradient(ellipse 80% 50% at 75% 85%, rgba(251, 207, 232, 0.32), transparent 55%);
+}
+
+[data-theme="light"] #scroll-progress {
+  background: linear-gradient(90deg, #be185d, #ec4899, #fbcfe8);
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.55);
+}
+
+[data-theme="light"] .starfield {
+  background-image:
+    radial-gradient(1.5px 1.5px at 24px 36px, rgba(251, 207, 232, 0.9), transparent),
+    radial-gradient(1px 1px at 90px 120px, rgba(244, 114, 182, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 170px 60px, rgba(255, 228, 237, 0.95), transparent),
+    radial-gradient(1px 1px at 220px 180px, rgba(219, 39, 119, 0.62), transparent);
+}
+
+[data-theme="light"] .wand-tip-glow {
+  background: radial-gradient(circle, rgba(255, 240, 246, 0.98) 0%, rgba(236, 72, 153, 0.58) 45%, transparent 72%);
+}
+
+[data-theme="light"] #wand-cursor .wand-svg {
+  filter: hue-rotate(100deg);
+}
+
+[data-theme="light"] .action-btn-primary {
+  background: linear-gradient(135deg, #db2777 0%, #ec4899 55%, #be185d 100%);
+  border-color: #f9a8d4;
+  box-shadow: 0 10px 26px rgba(190, 24, 93, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+[data-theme="light"] .action-btn-primary:hover {
+  box-shadow: 0 14px 32px rgba(219, 39, 119, 0.34);
+}
+
+[data-theme="light"] .action-btn-outline {
+  background: rgba(219, 39, 119, 0.05);
+}
+
+[data-theme="light"] .action-btn-outline:hover,
+[data-theme="light"] .action-btn-sm:hover {
+  background: rgba(219, 39, 119, 0.12);
+  box-shadow: 0 0 20px rgba(219, 39, 119, 0.2);
+}
+
+[data-theme="light"] .site-header {
+  box-shadow: 0 8px 30px rgba(131, 24, 67, 0.1);
+}
+
+[data-theme="light"] .kicker-dot,
+[data-theme="light"] .badge-dot,
+[data-theme="light"] .live-dot {
+  background: #db2777;
+  box-shadow: 0 0 10px rgba(219, 39, 119, 0.6);
+}
+
+[data-theme="light"] .blue-shimmer {
+  background: linear-gradient(120deg, #831843 0%, #be185d 45%, #ec4899 80%, #9d174d 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .photo-aura {
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.3), transparent 70%);
+}
+
+[data-theme="light"] .photo-frame {
+  box-shadow: 0 26px 60px rgba(131, 24, 67, 0.12), 0 0 40px rgba(244, 114, 182, 0.2);
+}
+
+[data-theme="light"] .photo-badge {
+  box-shadow: 0 10px 25px rgba(131, 24, 67, 0.12);
+}
+
+[data-theme="light"] .filter-btn:hover,
+[data-theme="light"] .filter-btn.active {
+  background: linear-gradient(135deg, #db2777, #be185d);
+  border-color: #f9a8d4;
+  box-shadow: 0 6px 20px rgba(219, 39, 119, 0.24);
+}
+
+[data-theme="light"] .project-art {
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.14), rgba(190, 24, 93, 0.1));
+}
+
+[data-theme="light"] .project-card:hover .project-art {
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.24), rgba(219, 39, 119, 0.16));
+}
+
+[data-theme="light"] .project-art svg {
+  filter: hue-rotate(100deg);
+}
+
+[data-theme="light"] .clickable-project:hover {
+  box-shadow: 0 22px 54px rgba(131, 24, 67, 0.1), 0 0 28px rgba(244, 114, 182, 0.2);
+}
+
+[data-theme="light"] .status-complete {
+  background: rgba(219, 39, 119, 0.1);
+  border-color: rgba(219, 39, 119, 0.32);
+}
+
+[data-theme="light"] .stat-chip:hover,
+[data-theme="light"] .skill-chip:hover {
+  box-shadow: 0 8px 22px rgba(219, 39, 119, 0.16);
+}
+
+[data-theme="light"] .edu-featured {
+  border-color: rgba(219, 39, 119, 0.42);
+  box-shadow: 0 20px 48px rgba(219, 39, 119, 0.1), var(--shadow-card);
+}
+
+[data-theme="light"] .cert-badge {
+  background: radial-gradient(circle at 30% 30%, #ec4899, #9d174d);
+  box-shadow: 0 0 14px rgba(219, 39, 119, 0.25);
+}
+
+[data-theme="light"] .copy-btn:hover {
+  background: rgba(219, 39, 119, 0.12);
+}
+
+[data-theme="light"] .form-group input:focus,
+[data-theme="light"] .form-group textarea:focus {
+  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.18);
 }
 
 /* ---------- RESPONSIVE ---------- */
